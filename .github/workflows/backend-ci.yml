@@ -1,0 +1,30 @@
+name: ContractWatch Backend CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: back/pom.xml
+
+      - name: Run automated tests
+        working-directory: back
+        run: |
+          chmod +x mvnw
+          ./mvnw clean test
